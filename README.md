@@ -122,7 +122,7 @@ fleet-optimization/
 
 1. **Clone the repository**
    ```bash
-   git clone <repo_url>
+   git clone [text](https://github.com/Jathin-24/fleet-optimization)
    cd fleet-optimization
    ```
 2. **Create a virtual environment** (recommended)
