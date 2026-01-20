@@ -30,56 +30,86 @@ A **real‑time monitoring and predictive analytics system** for Flipkart’s de
 
 ### `vehicle_master.csv`
 
-| Column | Description |
-|---|---|
-| `vehicle_id` | Unique identifier for each vehicle (e.g., `VZG-FL-001`) |
-| `capacity_kg` | Maximum load capacity in kilograms |
-| `fuel_efficiency_kmpl` | Fuel efficiency (km per litre) |
-| `speed_kmph` | Typical cruising speed |
-| `max_shift_hours` | Maximum shift duration per day |
-| `driver` | Assigned driver name |
-| `status` | Current status (`Delivering`, `Idle`, `Returning`, `Maintenance`) |
-| `fuel_level` | Current fuel level (%) |
-| `engine_temp` | Engine temperature (°C) |
-| `packages` | Number of packages onboard |
+| Column                  | Description                                                          |
+| ----------------------- | -------------------------------------------------------------------- |
+| `vehicle_id`            | Unique identifier assigned to each vehicle in the fleet              |
+| `vehicle_type`          | Category of the vehicle (`Small Van`, `Medium Truck`, `Large Truck`) |
+| `capacity_kg`           | Maximum load capacity of the vehicle (kilograms)                     |
+| `fuel_efficiency_kmpl`  | Average fuel efficiency of the vehicle (km per liter)                |
+| `registration_date`     | Date when the vehicle was registered                                 |
+| `last_maintenance_date` | Most recent maintenance or service date                              |
+
 
 ### `historical_trips.csv`
 
-| Column | Description |
-|---|---|
-| `date` | Trip date |
-| `total_trips` | Number of trips on that day |
-| `incidents` | Number of incidents recorded |
-| `avg_distance` | Average trip distance (km) |
-| `fuel_consumption` | Total fuel consumed (L) |
-| `on_time_delivery` | On‑time delivery percentage |
+| Column                     | Description                                                       |
+| -------------------------- | ----------------------------------------------------------------- |
+| `trip_id`                  | Unique identifier for each trip                                   |
+| `vehicle_id`               | Unique identifier of the vehicle assigned to the trip             |
+| `date`                     | Date on which the trip occurred                                   |
+| `start_time`               | Timestamp when the trip started                                   |
+| `start_lat`                | Latitude of the trip start location                               |
+| `start_lon`                | Longitude of the trip start location                              |
+| `end_lat`                  | Latitude of the trip destination                                  |
+| `end_lon`                  | Longitude of the trip destination                                 |
+| `distance_km`              | Total distance covered during the trip (km)                       |
+| `duration_hours`           | Total duration of the trip (hours)                                |
+| `avg_speed_kmph`           | Average speed maintained during the trip (km/h)                   |
+| `engine_temp_celsius`      | Average engine temperature during the trip (°C)                   |
+| `fuel_consumed_liters`     | Fuel consumed during the trip (liters)                            |
+| `weather`                  | Weather condition during the trip (`clear`, `rain`, `fog`)        |
+| `road_type`                | Type of road used (`urban`, `highway`, `rural`)                   |
+| `traffic_level`            | Traffic intensity during the trip (`low`, `medium`, `high`)       |
+| `harsh_braking_count`      | Number of harsh braking events                                    |
+| `harsh_acceleration_count` | Number of harsh acceleration events                               |
+| `idle_time_minutes`        | Total idle time during the trip (minutes)                         |
+| `incident_occurred`        | Indicates whether an incident occurred (`True` / `False`)         |
+| `incident_type`            | Type of incident (`accident`, `breakdown`, `traffic_jam`, `none`) |
+| `risk_score`               | Computed risk score for the trip                                  |
+
+---
+
 
 ### `historical_incidents.csv`
 
-| Column | Description |
-|---|---|
-| `incident_id` | Unique incident identifier |
-| `vehicle_id` | Vehicle involved |
-| `date_time` | Timestamp of the incident |
-| `incident_type` | Type (`accident`, `breakdown`, `traffic_jam`) |
-| `severity` | Severity level (low/medium/high) |
-| `location_lat` | Latitude of incident |
-| `location_lng` | Longitude of incident |
-| `risk_score` | Predicted risk score at the time |
+| Column                     | Description                                               |
+| -------------------------- | --------------------------------------------------------- |
+| `trip_id`                  | Unique identifier for the trip where an incident occurred |
+| `vehicle_id`               | Vehicle involved in the incident                          |
+| `date`                     | Date of the trip                                          |
+| `start_time`               | Trip start timestamp                                      |
+| `start_lat`                | Latitude of trip starting location                        |
+| `start_lon`                | Longitude of trip starting location                       |
+| `end_lat`                  | Latitude of trip destination                              |
+| `end_lon`                  | Longitude of trip destination                             |
+| `distance_km`              | Distance covered during the trip (km)                     |
+| `duration_hours`           | Total trip duration (hours)                               |
+| `avg_speed_kmph`           | Average speed during the trip                             |
+| `engine_temp_celsius`      | Engine temperature during the trip                        |
+| `fuel_consumed_liters`     | Fuel consumed during the trip (liters)                    |
+| `weather`                  | Weather condition during the trip                         |
+| `road_type`                | Type of road used (urban / highway / rural)               |
+| `traffic_level`            | Traffic intensity during the trip                         |
+| `harsh_braking_count`      | Number of harsh braking events                            |
+| `harsh_acceleration_count` | Number of harsh acceleration events                       |
+| `idle_time_minutes`        | Idle time during the trip (minutes)                       |
+| `incident_occurred`        | Indicates whether an incident occurred (always `True`)    |
+| `incident_type`            | Type of incident (`traffic_jam`, `accident`, `breakdown`) |
+| `risk_score`               | Computed risk score for the trip                          |
+
+---
 
 ### `current_vehicle_positions.csv`
 
-| Column | Description |
-|---|---|
-| `vehicle_id` | Vehicle identifier |
-| `latitude` | Current latitude |
-| `longitude` | Current longitude |
-| `speed` | Current speed (km/h) |
-| `engine_temp` | Engine temperature (°C) |
-| `fuel_level` | Fuel level (%) |
-| `status` | Current status |
-| `incident_risk` | Predicted incident risk (0‑1) |
-| `last_updated` | Timestamp of the record |
+| Column          | Description                                                                  |
+| --------------- | ---------------------------------------------------------------------------- |
+| `vehicle_id`    | Unique identifier of the vehicle                                             |
+| `current_lat`   | Current latitude of the vehicle’s GPS location                               |
+| `current_lon`   | Current longitude of the vehicle’s GPS location                              |
+| `current_speed` | Current speed of the vehicle (km/h)                                          |
+| `status`        | Current operational state of the vehicle (`delivering`, `idle`, `returning`) |
+| `last_updated`  | Timestamp of the most recent location and status update                      |
+
 
 ---
 
