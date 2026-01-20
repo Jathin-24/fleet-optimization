@@ -149,7 +149,8 @@ fleet-optimization/
    streamlit run app.py
    ```
    Open the URL shown in the terminal (usually `http://localhost:8501`).
-
+7. **Project Demo**
+   [Demo Video URL](https://drive.google.com/drive/folders/1YzzZr4ddEVCKwuI1L3MDHamX5r8BppJ6?usp=sharing)
 ---
 
 ## 🚀 Usage Walk‑through
